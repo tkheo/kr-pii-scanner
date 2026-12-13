@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kr-pii-scanner"
+version = "0.1.0"
+description = "Zero-dependency scanner for Korean PII (RRN, foreigner ID, BRN, passport, cards) and hard-coded secrets — checksum-validated, masked output."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "tkheo" }]
+keywords = [
+    "pii",
+    "korea",
+    "security",
+    "secret-scanning",
+    "privacy",
+    "rrn",
+    "resident-registration-number",
+    "pre-commit",
+    "devsecops",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tkheo/kr-pii-scanner"
+Repository = "https://github.com/tkheo/kr-pii-scanner"
+Issues = "https://github.com/tkheo/kr-pii-scanner/issues"
+Funding = "https://www.buymeacoffee.com/tkheo"
+
+[project.scripts]
+kr-pii-scan = "kr_pii_scanner.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kr_pii_scanner = ["py.typed"]
