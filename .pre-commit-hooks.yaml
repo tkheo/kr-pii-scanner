@@ -1,0 +1,13 @@
+# pre-commit hook definition — https://pre-commit.com/#creating-new-hooks
+- id: kr-pii-scan
+  name: kr-pii-scanner (Korean PII & secrets)
+  description: >-
+    Scans staged text files for Korean PII (주민등록번호, 외국인등록번호, 사업자등록번호,
+    여권번호, 카드번호, 계좌번호, 휴대폰 번호) and hard-coded secrets.
+    Values are checksum-validated and masked in the output.
+  entry: kr-pii-scan
+  language: python
+  types: [text]
+  pass_filenames: true
+  require_serial: true
+  args: ["--fail-on-found", "--format", "text"]
