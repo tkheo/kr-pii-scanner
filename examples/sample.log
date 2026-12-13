@@ -1,0 +1,9 @@
+# Fictional log lines for trying kr-pii-scanner — every number below is made up.
+# Run: kr-pii-scan examples/sample.log
+2026-12-13 09:12:01 INFO  login  user=kim minsoo  rrn=900101-1234568
+2026-12-13 09:12:05 INFO  pay    card=4111 1111 1111 1111 amount=4900
+2026-12-13 09:12:09 INFO  vendor biz_no=214-81-23450
+2026-12-13 09:12:11 INFO  arc    외국인등록번호 900101-5234561
+2026-12-13 09:12:13 INFO  contact 010-9876-5432
+2026-12-13 09:12:15 INFO  db connect postgresql://admin:S3cretP%40ss@db.internal:5432/app
+2026-12-13 09:12:17 WARN  fallback api_key = "AKIAIOSFODNN7EXAMPLE"

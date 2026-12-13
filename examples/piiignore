@@ -1,0 +1,14 @@
+# Sample .piiignore — copy next to the directory you scan.
+# Same idea as .gitignore: last matching pattern wins, "!" re-includes.
+
+# build artefacts and vendored code
+dist/
+build/
+node_modules/
+
+# generated fixtures are full of dummy numbers
+tests/fixtures/**
+!tests/fixtures/README.md
+
+# this one file is documented on purpose
+docs/rrn-example.md
