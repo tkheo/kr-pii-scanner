@@ -1,0 +1,9 @@
+# kr-pii-scanner's own fixtures and docs are full of intentionally fake PII.
+# Keep them out of the project's self-scan (see .github/workflows/pii-scan.yml).
+tests/
+examples/
+
+# Build output
+build/
+dist/
+*.egg-info/
