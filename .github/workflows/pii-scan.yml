@@ -1,0 +1,44 @@
+name: PII & Secret Scan
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kr-pii-scan:
+    name: kr-pii-scanner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install kr-pii-scanner
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Scan repository
+        run: kr-pii-scan . --fail-on-found
+
+      - name: Write JSON report
+        if: always()
+        run: |
+          kr-pii-scan . --format json > kr-pii-report.json || echo "::warning::PII or secrets detected — see the JSON artifact"
+
+      - name: Upload JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kr-pii-report
+          path: kr-pii-report.json
+          if-no-files-found: ignore
